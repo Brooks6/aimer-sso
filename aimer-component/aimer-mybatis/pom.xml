@@ -2,6 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <!-- 指定pom为4.0+版本 -->
     <modelVersion>4.0.0</modelVersion>
 
@@ -17,8 +18,10 @@
 
     <!-- 模块名称 -->
     <name>${project.artifactId}</name>
+
     <!-- 模块唯一标识符 -->
     <artifactId>aimer-mybatis</artifactId>
+
     <!-- 模块描述 -->
     <description>mybatis可拔插模块</description>
 </project>

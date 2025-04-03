@@ -17,6 +17,7 @@
 
     <!-- 模块名称 -->
     <name>${project.artifactId}</name>
+
     <!-- 模块唯一标识符 -->
     <artifactId>aimer-server</artifactId>
 

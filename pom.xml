@@ -5,22 +5,28 @@
 
     <!-- 指定pom为4.0+版本 -->
     <modelVersion>4.0.0</modelVersion>
+
     <!-- 组织或公司唯一标识符 -->
     <groupId>com.aimer.boot</groupId>
+
     <!-- 模块唯一标识符 -->
     <artifactId>aimer</artifactId>
+
     <!-- 模块版本 -->
     <version>${aimer.version}</version>
+
     <!-- 包含的子模块 -->
     <modules>
         <!-- 主启动服务模块 -->
         <module>aimer-server</module>
         <!-- 通用组件模块 -->
         <module>aimer-component</module>
+        <module>aimer-business</module>
     </modules>
 
     <!-- 模块名称 -->
     <name>${project.artifactId}</name>
+
     <!-- 模块描述 -->
     <description>项目基础脚手架</description>
 
