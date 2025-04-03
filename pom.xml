@@ -24,6 +24,8 @@
     <!-- 模块描述 -->
     <description>项目基础脚手架</description>
 
+    <packaging>pom</packaging>
+
     <!-- 统一版本管理 -->
     <properties>
         <aimer.version>1.0</aimer.version>

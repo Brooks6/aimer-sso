@@ -5,75 +5,46 @@ server:
 
 # 数据库配置 - 包含数据源、连接池和Redis等配置
 spring:
-  # 数据源配置项 - 定义如何连接到数据库
   datasource:
-    # Druid 【监控】相关的全局配置 - 用于监控数据库性能和SQL执行情况
+    # 指定使用Druid作为数据库连接池实现
+    # Druid是阿里巴巴开源的高性能数据库连接池，提供监控和扩展功能
+    type: com.alibaba.druid.pool.DruidDataSource
+    # 数据库驱动类名，MySQL 8.0+使用的JDBC驱动类
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接URL，包含多个参数：
+    # - useSSL=false：禁用SSL连接，简化开发环境配置
+    # - serverTimezone：设置服务器时区为上海/亚洲，避免时区不一致问题
+    url: jdbc:mysql://localhost:3306/aimer?useSSL=false&serverTimezone=Asia/Shanghai
+    # 数据库连接用户名
+    username: root
+    # 数据库连接密码
+    password: 961128
+    # Druid连接池和监控的详细配置
     druid:
-      # 启用Web统计过滤器，收集Web-JDBC关联监控数据
-      web-stat-filter:
-        enabled: true
+      # 初始化时建立的连接数
+      initial-size: 5
+      # 连接池最小空闲连接数，小于此值将创建新连接
+      min-idle: 5
+      # 连接池最大活跃连接数，超过此值将等待或抛出异常
+      max-active: 20
+      # Druid监控页面配置，提供数据库访问统计和性能分析
       stat-view-servlet:
-        # 启用监控页面，可通过/druid路径访问监控控制台
+        # 启用监控页面
         enabled: true
-        # 设置白名单，不填则允许所有IP访问监控页面
-        allow:
-        # 监控页面的访问路径
+        # 监控页面的访问路径，可通过/druid/*访问
         url-pattern: /druid/*
-        # 监控页面的登录用户名，为空表示不需要登录
-        login-username:
+        # 监控页面的登录用户名，用于保护监控数据
+        login-username: aimer
         # 监控页面的登录密码
-        login-password:
-      filter:
-        stat:
-          # 启用统计功能
-          enabled: true
-          # 记录执行时间较长的SQL语句
-          log-slow-sql: true
-          # 定义慢SQL的阈值，执行时间超过100毫秒的SQL会被记录
-          slow-sql-millis: 100
-          # 合并相似的SQL语句，便于统计
-          merge-sql: true
-        wall:
-          config:
-            # 允许执行多条SQL语句，用于批处理操作
-            multi-statement-allow: true
-    # 多数据源配置 - 支持应用连接到多个数据库
-    dynamic:
-      # Druid 【连接池】相关的全局配置 - 管理数据库连接的生命周期
-      druid:
-        # 初始连接数 - 连接池启动时创建的连接数
-        initial-size: 5
-        # 最小连接池数量 - 连接池中保持的最小空闲连接数
-        min-idle: 10
-        # 最大连接池数量 - 连接池允许的最大活动连接数
-        max-active: 20
-        # 获取连接等待超时时间(毫秒) - 当没有可用连接时的最大等待时间
-        max-wait: 1200000
-        # 空闲连接检测间隔时间(毫秒) - 多久检测一次空闲连接
-        time-between-eviction-runs-millis: 120000
-        # 连接最小空闲时间(毫秒) - 连接在池中空闲多久后可被回收
-        min-evictable-idle-time-millis: 600000
-        # 连接最大空闲时间(毫秒) - 连接在池中最多空闲多久
-        max-evictable-idle-time-millis: 1800000
-        # 检测连接是否有效的SQL - 简单查询验证连接可用性
-        validation-query: SELECT 1
-        # 是否在空闲时检测连接有效性
-        test-while-idle: true
-        # 是否在获取连接时检测连接有效性
-        test-on-borrow: false
-        # 是否在归还连接时检测连接有效性
-        test-on-return: false
-      # 设置主数据源名称，当未指定数据源时使用此数据源
-      primary: master
-      datasource:
-        # 主数据源配置
-        master:
-          # 数据库连接URL，包含多个参数设置
-          url: jdbc:mysql://localhost:3306/aimer?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true # MySQL Connector/J 8.X 连接的示例
-          # 数据库用户名
-          username: root
-          # 数据库密码
-          password: 961128
+        login-password: aimer
+      # Web应用监控过滤器配置，用于收集Web请求与数据库访问的关联数据
+      web-stat-filter:
+        # 启用Web监控过滤器
+        enabled: true
+        # 拦截所有Web请求
+        url-pattern: /*
+        # 排除不需要监控的静态资源请求，避免统计数据膨胀
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
 
   # Redis 配置 - 用于缓存、会话管理等功能
   data:
