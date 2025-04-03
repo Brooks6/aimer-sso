@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- 指定pom为4.0+版本 -->
+    <modelVersion>4.0.0</modelVersion>
+    <!-- 组织或公司唯一标识符 -->
+    <groupId>com.aimer.boot</groupId>
+    <!-- 模块唯一标识符 -->
+    <artifactId>aimer</artifactId>
+    <!-- 模块版本 -->
+    <version>${aimer.version}</version>
+    <!-- 包含的子模块 -->
+    <modules>
+        <!-- 主启动服务模块 -->
+        <module>aimer-server</module>
+        <!-- 通用组件模块 -->
+        <module>aimer-component</module>
+    </modules>
+
+    <!-- 模块名称 -->
+    <name>${project.artifactId}</name>
+    <!-- 模块描述 -->
+    <description>项目基础脚手架</description>
+
+    <!-- 统一版本管理 -->
+    <properties>
+        <aimer.version>1.0</aimer.version>
+        <java.version>17</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring.boot.version>3.2.2</spring.boot.version>
+    </properties>
+
+    <!-- 添加 dependencyManagement -->
+    <dependencyManagement>
+        <dependencies>
+            <!--
+            这段配置导入了Spring Boot的依赖管理功能。
+            它的作用是统一管理项目中所有Spring Boot相关依赖的版本，
+            使开发者不需要为每个Spring Boot组件单独指定版本号。
+
+            通过import scope导入spring-boot-dependencies这个POM，
+            项目会继承Spring Boot预定义的所有依赖版本。
+            这样可以确保所有Spring Boot组件版本兼容，避免版本冲突。
+            -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 使用华为、阿里源，提升下载速度 -->
+    <repositories>
+        <repository>
+            <id>huaweicloud</id>
+            <name>huawei</name>
+            <url>https://mirrors.huaweicloud.com/repository/maven/</url>
+        </repository>
+        <repository>
+            <id>aliyunmaven</id>
+            <name>aliyun</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+        </repository>
+    </repositories>
+</project>

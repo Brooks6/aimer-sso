@@ -2,12 +2,31 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- 指定pom为4.0+版本 -->
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.aimer.boot</groupId>
+    <!-- 指向父包 -->
+    <parent>
+        <!-- 组织或公司唯一标识符 -->
+        <groupId>com.aimer.boot</groupId>
+        <!-- 父模块唯一标识符 -->
+        <artifactId>aimer</artifactId>
+        <!-- 父模块版本 -->
+        <version>1.0</version>
+    </parent>
+
+    <!-- 模块名称 -->
+    <name>${project.artifactId}</name>
+    <!-- 模块唯一标识符 -->
     <artifactId>aimer-server</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
 
-
+    <!-- 依赖集合 -->
+    <dependencies>
+        <!-- 处理HTTP请求、 内嵌Tomcat、 自动转化Java和JSON数据等 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <version>3.0.1</version>
+        </dependency>
+    </dependencies>
 </project>
