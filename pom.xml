@@ -22,6 +22,7 @@
         <!-- 通用组件模块 -->
         <module>aimer-component</module>
         <module>aimer-business</module>
+        <module>aimer-authorization</module>
     </modules>
 
     <!-- 模块名称 -->
