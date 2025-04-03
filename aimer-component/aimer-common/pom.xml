@@ -15,10 +15,21 @@
         <version>1.0</version>
     </parent>
 
+    <!-- 打包方式 -->
+    <packaging>pom</packaging>
+
     <!-- 模块名称 -->
     <name>${project.artifactId}</name>
     <!-- 模块唯一标识符 -->
     <artifactId>aimer-common</artifactId>
     <!-- 模块描述 -->
     <description>公共方法可拔插模块</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.7</version>
+        </dependency>
+    </dependencies>
 </project>
