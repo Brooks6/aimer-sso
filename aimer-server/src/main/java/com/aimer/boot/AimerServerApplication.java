@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 项目的启动类
  *
  */
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.aimer.boot"})
 public class AimerServerApplication {
     public static void main(String[] args) {
         SpringApplication.run(AimerServerApplication.class, args);

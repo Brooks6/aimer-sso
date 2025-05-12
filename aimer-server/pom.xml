@@ -27,7 +27,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.4.1</version>
+            <version>3.4.4</version>
         </dependency>
         <!-- Spring JDBC支持 -->
         <dependency>
@@ -46,6 +46,11 @@
             <groupId>com.alibaba</groupId>
             <artifactId>druid-spring-boot-3-starter</artifactId>
             <version>1.2.21</version>
+        </dependency>
+        <dependency>
+            <groupId>com.aimer.boot</groupId>
+            <artifactId>aimer-business</artifactId>
+            <version>1.0</version>
         </dependency>
     </dependencies>
 </project>

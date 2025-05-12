@@ -1,9 +1,10 @@
 /**
  * @author: Hongzhang Liu
  * @description
- * @date 2025/4/3 14:48
+ * @date 2025/4/3 15:09
  */
 package com.aimer.boot.dal;
 
-public class TestDal {
+public class AimerUser {
+
 }

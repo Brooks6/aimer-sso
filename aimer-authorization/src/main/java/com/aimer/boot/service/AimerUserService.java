@@ -1,9 +1,9 @@
 /**
  * @author: Hongzhang Liu
  * @description
- * @date 2025/4/3 14:48
+ * @date 2025/4/3 15:10
  */
 package com.aimer.boot.service;
 
-public interface TestService {
+public interface AimerUserService {
 }
