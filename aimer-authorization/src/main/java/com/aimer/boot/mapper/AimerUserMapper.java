@@ -5,5 +5,10 @@
  */
 package com.aimer.boot.mapper;
 
-public interface AimerUserMapper {
+import com.aimer.boot.dal.AimerUser;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface AimerUserMapper extends BaseMapper<AimerUser> {
 }

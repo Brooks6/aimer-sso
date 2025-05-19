@@ -5,5 +5,8 @@
  */
 package com.aimer.boot.service;
 
-public interface AimerUserService {
+import com.aimer.boot.dal.AimerUser;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+public interface AimerUserService extends IService<AimerUser> {
 }

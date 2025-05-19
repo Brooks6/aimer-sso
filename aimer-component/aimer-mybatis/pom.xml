@@ -16,6 +16,9 @@
         <version>1.0</version>
     </parent>
 
+    <!-- 打包方式 -->
+    <packaging>pom</packaging>
+
     <!-- 模块名称 -->
     <name>${project.artifactId}</name>
 

@@ -33,5 +33,23 @@
             <artifactId>lombok</artifactId>
             <version>1.18.36</version>
         </dependency>
+        <!-- MyBatis Plus 依赖 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.7</version>
+        </dependency>
+        <!-- 数据库驱动 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.33</version>
+        </dependency>
+        <!-- 公共工具类包 -->
+        <dependency>
+            <groupId>com.aimer.boot</groupId>
+            <artifactId>aimer-common</artifactId>
+            <version>1.0</version>
+        </dependency>
     </dependencies>
 </project>
