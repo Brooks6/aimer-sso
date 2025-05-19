@@ -22,5 +22,6 @@ CREATE TABLE aimer_user(
     INDEX idx_mobile (mobile)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户信息表'
 
+    <! -- 密码为admin -->
 INSERT INTO aimer_user (`username`, `password`, `nickname`, `email`, `mobile`, `gender`, `birthday`, `create_time`, `update_time`, `last_login_time`, `last_login_ip`, `deleted`)
     VALUES ('刘宏章', '6PnV8XOLNKt8aWMqRZuJeA==', 'bks6', 'liuhongzhang@1996@163.com', '18511086666', 1, '1996-11-28', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '10.12.236.248', 0);

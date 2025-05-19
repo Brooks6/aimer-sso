@@ -21,7 +21,11 @@ public class AESController {
      */
     @GetMapping("/encrypt-with-default-key/{content}")
     public CommonResult encrypt(@PathVariable("content")String content) {
-        String test = AESUtil.encrypt(content);
-        return CommonResult.success(test);
+        return CommonResult.success(AESUtil.encrypt(content));
+    }
+
+    @GetMapping("/decrypt-with-default-key/{content}")
+    public CommonResult decrypt(@PathVariable("content")String content) {
+        return CommonResult.success(AESUtil.decrypt(content));
     }
 }
