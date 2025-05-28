@@ -5,14 +5,14 @@
  */
 package com.aimer.boot.mapper;
 
-import com.aimer.boot.dal.LoginLog;
+import com.aimer.boot.dal.AimerLoginLog;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 @Mapper
-public interface LoginLogMapper extends BaseMapper<LoginLog> {
+public interface LoginLogMapper extends BaseMapper<AimerLoginLog> {
     @Delete("DELETE FROM login_log")
     void deleteAll();
 

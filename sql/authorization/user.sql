@@ -5,8 +5,8 @@ CREATE TABLE aimer_user(
     username VARCHAR(64) NOT NULL COMMENT '用户名',
     password VARCHAR(128) NOT NULL COMMENT '密码',
     nickname VARCHAR(64) NOT NULL COMMENT '昵称',
-    email VARCHAR(128) COMMENT '电子邮箱' ,
-    mobile VARCHAR(64) COMMENT '手机号',
+    email VARCHAR(128) UNIQUE COMMENT '电子邮箱' ,
+    mobile VARCHAR(64) UNIQUE COMMENT '手机号',
     avatar VARCHAR(1024) COMMENT '头像url',
     gender TINYINT DEFAULT 0 COMMENT '性别：0-未知，1-男，2-女',
     birthday DATE COMMENT '出生日期',
@@ -25,4 +25,4 @@ CREATE TABLE aimer_user(
 
     <! -- 密码为admin -->
 INSERT INTO aimer_user (`username`, `password`, `nickname`, `email`, `mobile`, `gender`, `birthday`, `create_time`, `update_time`, `last_login_time`, `last_login_ip`, `is_deleted`, `is_activation`)
-    VALUES ('刘宏章', '6PnV8XOLNKt8aWMqRZuJeA==', 'bks6', 'liuhongzhang@1996@163.com', '18511086666', 1, '1996-11-28', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '10.12.236.248', 0, 0);
+    VALUES ('刘宏章', '6PnV8XOLNKt8aWMqRZuJeA==', 'bks6', 'liuhongzhang@1996@163.com', '18511086666', 1, '1996-11-28', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '10.12.236.248', 0, 1);

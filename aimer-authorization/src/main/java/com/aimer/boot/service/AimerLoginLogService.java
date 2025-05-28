@@ -6,22 +6,18 @@
 package com.aimer.boot.service;
 
 import com.aimer.boot.dal.AimerUser;
-import com.aimer.boot.dal.LoginLog;
-import com.aimer.boot.dal.LoginResponse;
-import com.aimer.boot.utils.CommonResult;
+import com.aimer.boot.dal.AimerLoginLog;
 import com.baomidou.mybatisplus.extension.service.IService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 
-public interface LoginLogService extends IService<LoginLog> {
+public interface AimerLoginLogService extends IService<AimerLoginLog> {
 
     /**
      * 插入登陆日志
      *
-     * @param loginLog  用户日志实体
+     * @param aimerLoginLog  用户日志实体
      * @return {@link AimerUser}
      */
-    public LoginLog insert(LoginLog loginLog);
+    public AimerLoginLog insert(AimerLoginLog aimerLoginLog);
 
     /**
      * 清空全部日志

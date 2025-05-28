@@ -5,7 +5,7 @@
  */
 package com.aimer.boot.controller;
 
-import com.aimer.boot.service.LoginLogService;
+import com.aimer.boot.service.AimerLoginLogService;
 import com.aimer.boot.utils.CommonResult;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/loginlog")
-public class LoginLogController {
+public class AimerLoginLogController {
 
     @Resource
-    LoginLogService loginLogService;
+    AimerLoginLogService aimerLoginLogService;
 
     /**
      * 清空全部登陆日志
@@ -26,6 +26,6 @@ public class LoginLogController {
      */
     @DeleteMapping("/delete-all")
     public CommonResult deleteAll() {
-        return CommonResult.success(loginLogService.deleteAllLoginLog());
+        return CommonResult.success(aimerLoginLogService.deleteAllLoginLog());
     }
 }

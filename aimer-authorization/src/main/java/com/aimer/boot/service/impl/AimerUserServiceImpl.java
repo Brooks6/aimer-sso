@@ -6,7 +6,7 @@
 package com.aimer.boot.service.impl;
 
 import com.aimer.boot.dal.AimerUser;
-import com.aimer.boot.dal.LoginLog;
+import com.aimer.boot.dal.AimerLoginLog;
 import com.aimer.boot.dal.LoginResponse;
 import com.aimer.boot.enu.ErrorCode;
 import com.aimer.boot.mapper.AimerUserMapper;
@@ -162,14 +162,14 @@ public class AimerUserServiceImpl extends ServiceImpl<AimerUserMapper, AimerUser
      * @param lastLoginTime 最后登陆时间
      */
     private void insertLoginLog(AimerUser user, String lastLoginIp, Date lastLoginTime) {
-        LoginLog loginLog = new LoginLog();
-        loginLog.setUserId(user.getId());
-        loginLog.setUsername(user.getUsername());
-        loginLog.setEmail(user.getEmail());
-        loginLog.setMobile(user.getMobile());
-        loginLog.setIp(lastLoginIp);
-        loginLog.setTime(lastLoginTime);
-        loginLogMapper.insert(loginLog);
+        AimerLoginLog aimerLoginLog = new AimerLoginLog();
+        aimerLoginLog.setUserId(user.getId());
+        aimerLoginLog.setUsername(user.getUsername());
+        aimerLoginLog.setEmail(user.getEmail());
+        aimerLoginLog.setMobile(user.getMobile());
+        aimerLoginLog.setIp(lastLoginIp);
+        aimerLoginLog.setTime(lastLoginTime);
+        loginLogMapper.insert(aimerLoginLog);
     }
 
     /**

@@ -5,6 +5,7 @@
  */
 package com.aimer.boot.controller;
 
+import com.aimer.boot.annotation.LogRecord;
 import com.aimer.boot.dal.AimerUser;
 import com.aimer.boot.service.AimerUserService;
 import com.aimer.boot.utils.CommonResult;
@@ -26,6 +27,7 @@ public class AimerUserController {
      * @param user  注册用户实体信息
      * @return {@link CommonResult}
      */
+    @LogRecord(des = "注册", module = "user", type = LogRecord.OperationType.INSERT)
     @PostMapping("/register")
     public CommonResult register(@RequestBody AimerUser user) {
         return CommonResult.success(aimerUserService.register(user));
