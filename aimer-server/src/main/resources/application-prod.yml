@@ -63,3 +63,7 @@ logging:
   file:
     # 日志文件的完整路径，应用的所有日志将写入此文件
     name: /Users/brooks/Desktop/自建脚手架/log/aimer.log
+
+# 静态配置变量
+jwt:
+  secret: mySecretKey2025ForAimerUserSystemVeryLongAndSecure

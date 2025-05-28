@@ -15,8 +15,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/aes")
 public class AESController {
+
     /**
-     * @param content 默认加密
+     * 内容加密
+     *
+     * @param content 加密内容
      * @return {@link CommonResult}
      */
     @GetMapping("/encrypt-with-default-key/{content}")
@@ -24,6 +27,12 @@ public class AESController {
         return CommonResult.success(AESUtil.encrypt(content));
     }
 
+    /**
+     * 内容解密
+     *
+     * @param content 解密内容
+     * @return {@link CommonResult}
+     */
     @GetMapping("/decrypt-with-default-key/{content}")
     public CommonResult decrypt(@PathVariable("content")String content) {
         return CommonResult.success(AESUtil.decrypt(content));

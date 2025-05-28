@@ -14,7 +14,8 @@ CREATE TABLE aimer_user(
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     last_login_time DATETIME COMMENT '最后登录时间',
     last_login_ip VARCHAR(50) COMMENT '最后登录IP',
-    deleted TINYINT NOT NULL DEFAULT 0 COMMENT '是否删除：0-未删除，1-已删除',
+    is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '是否删除：0-未删除，1-已删除',
+    is_activation TINYINT NOT NULL DEFAULT 0 COMMENT '是否激活：0-未激活，1-已激活',
 
     PRIMARY KEY (id),
     UNIQUE KEY uk_username (username),
@@ -23,5 +24,5 @@ CREATE TABLE aimer_user(
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户信息表'
 
     <! -- 密码为admin -->
-INSERT INTO aimer_user (`username`, `password`, `nickname`, `email`, `mobile`, `gender`, `birthday`, `create_time`, `update_time`, `last_login_time`, `last_login_ip`, `deleted`)
-    VALUES ('刘宏章', '6PnV8XOLNKt8aWMqRZuJeA==', 'bks6', 'liuhongzhang@1996@163.com', '18511086666', 1, '1996-11-28', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '10.12.236.248', 0);
+INSERT INTO aimer_user (`username`, `password`, `nickname`, `email`, `mobile`, `gender`, `birthday`, `create_time`, `update_time`, `last_login_time`, `last_login_ip`, `is_deleted`, `is_activation`)
+    VALUES ('刘宏章', '6PnV8XOLNKt8aWMqRZuJeA==', 'bks6', 'liuhongzhang@1996@163.com', '18511086666', 1, '1996-11-28', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '2025-05-19 13:51:00', '10.12.236.248', 0, 0);

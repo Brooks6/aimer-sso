@@ -5,6 +5,7 @@
  */
 package com.aimer.boot.dal;
 
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -39,11 +40,13 @@ public class AimerUser {
     /**
      *  邮箱
      */
+    @Pattern(regexp = "^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$", message = "邮箱格式不正确")
     String email;
 
     /**
-     *  手机号
+     *  手机号（国内手机号）
      */
+    @Pattern(regexp = "^1[3-9]\\d{9}$", message = "手机号格式不正确")
     String mobile;
 
     /**
@@ -52,7 +55,7 @@ public class AimerUser {
     String avatar;
 
     /**
-     *
+     *  性别：0-未知，1-男，2-女
      */
     int gender;
 
@@ -82,7 +85,12 @@ public class AimerUser {
     String lastLoginIp;
 
     /**
-     * 是否删除（逻辑删）
+     * 是否删除：0-未删除，1-已删除
      */
-    int delete;
+    int isDeleted;
+
+    /**
+     * 是否激活：0-未激活，1-已激活
+     */
+    int isActivation;
 }
