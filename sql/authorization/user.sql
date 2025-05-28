@@ -1,4 +1,6 @@
-# 创建用户表
+-- ----------------------------
+-- Table structure for aimer_user
+-- ----------------------------
 DROP TABLE IF EXISTS aimer_user;
 CREATE TABLE aimer_user(
     id BIGINT NOT NULL AUTO_INCREMENT COMMENT '用户id（主键）',
