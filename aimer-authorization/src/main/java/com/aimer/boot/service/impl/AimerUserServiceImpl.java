@@ -163,6 +163,7 @@ public class AimerUserServiceImpl extends ServiceImpl<AimerUserMapper, AimerUser
      */
     private void insertLoginLog(AimerUser user, String lastLoginIp, Date lastLoginTime) {
         LoginLog loginLog = new LoginLog();
+        loginLog.setUserId(user.getId());
         loginLog.setUsername(user.getUsername());
         loginLog.setEmail(user.getEmail());
         loginLog.setMobile(user.getMobile());
