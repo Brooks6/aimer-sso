@@ -39,6 +39,7 @@ public class AimerUserController {
      * @param id  用户id
      * @return {@link CommonResult}
      */
+    @LogRecord(des = "逻辑删/恢复", module = "user", type = LogRecord.OperationType.DELETE)
     @DeleteMapping("/logic-delete/{id}")
     public CommonResult logicDelete(@PathVariable("id") Long id) {
         return CommonResult.success(aimerUserService.logicDelete(id));

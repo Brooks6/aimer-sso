@@ -16,7 +16,7 @@
     </parent>
 
     <!-- 打包方式 -->
-    <packaging>pom</packaging>
+    <packaging>jar</packaging>
 
     <!-- 模块名称 -->
     <name>${project.artifactId}</name>
