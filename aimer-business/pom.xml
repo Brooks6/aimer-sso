@@ -11,7 +11,7 @@
         <!-- 组织或公司唯一标识符 -->
         <groupId>com.aimer.boot</groupId>
         <!-- 父模块唯一标识符 -->
-        <artifactId>aimer</artifactId>
+        <artifactId>aimer-springboot</artifactId>
         <!-- 父模块版本 -->
         <version>1.0</version>
     </parent>
@@ -20,36 +20,6 @@
     <packaging>jar</packaging>
 
     <dependencies>
-        <!-- GeoTools XML 支持 -->
-        <dependency>
-            <groupId>org.geotools</groupId>
-            <artifactId>gt-xml</artifactId>
-            <version>29.0</version>
-        </dependency>
-        <!-- GeoTools KML 支持 -->
-        <dependency>
-            <groupId>org.geotools.xsd</groupId>
-            <artifactId>gt-xsd-kml</artifactId>
-            <version>29.0</version>
-        </dependency>
-        <!-- GeoTools 核心 -->
-        <dependency>
-            <groupId>org.geotools</groupId>
-            <artifactId>gt-main</artifactId>
-            <version>29.0</version>
-        </dependency>
-        <!-- 添加OGR-JNI桥接器 -->
-        <dependency>
-            <groupId>org.geotools</groupId>
-            <artifactId>gt-ogr-jni</artifactId>
-            <version>29.0</version>
-        </dependency>
-        <!-- 添加MapInfo格式支持 -->
-        <dependency>
-            <groupId>org.geotools</groupId>
-            <artifactId>gt-ogr-core</artifactId>
-            <version>29.0</version>
-        </dependency>
         <!-- spring基础套件 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -59,15 +29,4 @@
 
     <!-- 模块名称 -->
     <artifactId>aimer-business</artifactId>
-
-    <!-- GeoTools仓库 -->
-    <repositories>
-        <repository>
-            <id>osgeo</id>
-            <name>OSGeo Release Repository</name>
-            <url>https://repo.osgeo.org/repository/release/</url>
-            <snapshots><enabled>false</enabled></snapshots>
-            <releases><enabled>true</enabled></releases>
-        </repository>
-    </repositories>
 </project>

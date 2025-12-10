@@ -9,7 +9,7 @@
     <!-- 指向父包 -->
     <parent>
         <groupId>com.aimer.boot</groupId>
-        <artifactId>aimer</artifactId>
+        <artifactId>aimer-springboot</artifactId>
         <version>1.0</version>
     </parent>
 
@@ -21,47 +21,39 @@
 
     <!-- 模块依赖集合 -->
     <dependencies>
-        <!-- springboot常用注解包 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.2.2</version>
         </dependency>
-        <!-- 实体类简化注解 -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>1.18.36</version>
-        </dependency>
-        <!-- MyBatis Plus 依赖 -->
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-            <version>3.5.7</version>
-        </dependency>
-        <!-- 数据库驱动 -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version>
-        </dependency>
-        <!-- 公共工具类包 -->
-        <dependency>
-            <groupId>com.aimer.boot</groupId>
-            <artifactId>aimer-common</artifactId>
-            <version>1.0</version>
-        </dependency>
-        <!-- 校验依赖 -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
-            <version>3.2.2</version>
         </dependency>
-        <!-- Spring Security 依赖 -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
-            <version>3.2.2</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.aimer.boot</groupId>
+            <artifactId>aimer-common</artifactId>
         </dependency>
     </dependencies>
 </project>

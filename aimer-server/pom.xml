@@ -10,7 +10,7 @@
         <!-- 组织或公司唯一标识符 -->
         <groupId>com.aimer.boot</groupId>
         <!-- 父模块唯一标识符 -->
-        <artifactId>aimer</artifactId>
+        <artifactId>aimer-springboot</artifactId>
         <!-- 父模块版本 -->
         <version>1.0</version>
     </parent>
@@ -23,58 +23,45 @@
 
     <!-- 依赖集合 -->
     <dependencies>
-        <!-- 处理HTTP请求、 内嵌Tomcat、 自动转化Java和JSON数据等 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.4.4</version>
         </dependency>
-        <!-- Spring Security 依赖 -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
-        <!-- Spring JDBC支持 -->
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jdbc</artifactId>
-            <version>3.4.1</version>
         </dependency>
-        <!-- MySQL驱动 -->
+
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version> <!-- 使用最新版本 -->
         </dependency>
-        <!-- 启动springboot3专用的druid控制依赖 -->
+
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>druid-spring-boot-3-starter</artifactId>
             <version>1.2.23</version>
         </dependency>
-        <!-- 启动类添加业务包 -->
+
         <dependency>
             <groupId>com.aimer.boot</groupId>
             <artifactId>aimer-business</artifactId>
-            <version>1.0</version>
         </dependency>
-        <!-- 启动类添加认证包 -->
+
         <dependency>
             <groupId>com.aimer.boot</groupId>
             <artifactId>aimer-authorization</artifactId>
-            <version>1.0</version>
         </dependency>
-        <!-- MyBatis Plus -->
+
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-            <version>3.5.7</version>
-        </dependency>
-        <!-- 数据库驱动 -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version>
         </dependency>
     </dependencies>
 </project>
