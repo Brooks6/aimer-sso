@@ -1,7 +1,7 @@
 # 端口配置 - 设置应用程序监听的HTTP端口
 server:
   # 应用将在3030端口上运行，可通过http://localhost:3030访问
-  port: 3030
+  port: 6666
 
 # 数据库配置 - 包含数据源、连接池和Redis等配置
 spring:
@@ -14,7 +14,7 @@ spring:
     # 数据库连接URL，包含多个参数：
     # - useSSL=false：禁用SSL连接，简化开发环境配置
     # - serverTimezone：设置服务器时区为上海/亚洲，避免时区不一致问题
-    url: jdbc:mysql://localhost:3306/aimer?useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/aimer_sso?useSSL=false&serverTimezone=Asia/Shanghai
     # 数据库连接用户名
     username: root
     # 数据库连接密码
@@ -54,7 +54,7 @@ spring:
       # Redis服务器端口
       port: 6379
       # 使用的数据库索引，Redis默认有16个数据库(0-15)
-      database: 0
+      database: 14
       # Redis密码，当前被注释，表示无密码
       # password: 123456 # 密码
 
@@ -62,7 +62,7 @@ spring:
 logging:
   file:
     # 日志文件的完整路径，应用的所有日志将写入此文件
-    name: /Users/brooks/Desktop/自建脚手架/log/aimer.log
+    name: /Users/brooks/Desktop/自建脚手架/springboot后端初始项目/log/aimer.log
 
 # 静态配置变量
 jwt:
