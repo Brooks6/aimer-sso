@@ -46,7 +46,6 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authz -> authz
                         // 允许访问的公开接口
                         .requestMatchers("/user/login", "/user/register").permitAll()
-                        .requestMatchers("/aes/**").permitAll()
                         .requestMatchers("/druid/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         // 其他所有接口都需要认证

@@ -9,7 +9,7 @@
     <!-- 指向父包 -->
     <parent>
         <groupId>com.aimer.boot</groupId>
-        <artifactId>aimer-springboot</artifactId>
+        <artifactId>aimer-sso</artifactId>
         <version>1.0</version>
     </parent>
 

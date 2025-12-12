@@ -10,7 +10,7 @@
     <groupId>com.aimer.boot</groupId>
 
     <!-- 模块唯一标识符 -->
-    <artifactId>aimer-springboot</artifactId>
+    <artifactId>aimer-sso</artifactId>
 
     <!-- 模块版本 -->
     <version>${aimer.version}</version>
@@ -21,7 +21,6 @@
         <module>aimer-server</module>
         <!-- 通用组件模块 -->
         <module>aimer-common</module>
-        <module>aimer-business</module>
         <module>aimer-authorization</module>
     </modules>
 
@@ -147,12 +146,6 @@
             <dependency>
                 <groupId>com.aimer.boot</groupId>
                 <artifactId>aimer-common</artifactId>
-                <version>${aimer.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>com.aimer.boot</groupId>
-                <artifactId>aimer-business</artifactId>
                 <version>${aimer.version}</version>
             </dependency>
 

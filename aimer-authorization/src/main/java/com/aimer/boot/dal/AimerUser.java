@@ -1,96 +1,67 @@
-/**
- * @author: Hongzhang Liu
- * @description
- * @date 2025/4/3 15:09
- */
 package com.aimer.boot.dal;
 
-import jakarta.validation.constraints.Pattern;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
 
+/**
+ * 用户表实体类
+ *
+ * 对应数据库表：aimer_user
+ *
+ * 字段说明：
+ * - id: 用户ID（主键，自增）
+ * - account: 账号（唯一，用于登录）
+ * - password: 密码（BCrypt加密存储）
+ * - phone: 手机号
+ * - email: 邮箱
+ * - create_time: 创建时间
+ * - update_time: 更新时间
+ */
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
+@TableName("aimer_user")
 public class AimerUser {
 
     /**
-     *  主键
+     * 用户ID（主键，自增）
      */
-    Long id;
+    @TableId(type = IdType.AUTO)
+    private Long id;
 
     /**
-     *  用户名称
+     * 账号（唯一，用于登录）
      */
-    String username;
+    private String account;
 
     /**
-     *  密码
+     * 密码（BCrypt加密存储）
      */
-    String password;
+    private String password;
 
     /**
-     *  昵称
+     * 手机号
      */
-    String nickname;
+    private String phone;
 
     /**
-     *  邮箱
+     * 邮箱
      */
-    @Pattern(regexp = "^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$", message = "邮箱格式不正确")
-    String email;
+    private String email;
 
     /**
-     *  手机号（国内手机号）
+     * 创建时间
      */
-    @Pattern(regexp = "^1[3-9]\\d{9}$", message = "手机号格式不正确")
-    String mobile;
+    private Date createTime;
 
     /**
-     *  头像链接
+     * 更新时间
      */
-    String avatar;
-
-    /**
-     *  性别：0-未知，1-男，2-女
-     */
-    int gender;
-
-    /**
-     *  生日
-     */
-    Date birthday;
-
-    /**
-     *  创建日期
-     */
-    Date createTime;
-
-    /**
-     *  更新日期
-     */
-    Date updateTime;
-
-    /**
-     *  上次登陆时间
-     */
-    Date lastLoginTime;
-
-    /**
-     *  上次登陆ip
-     */
-    String lastLoginIp;
-
-    /**
-     * 是否删除：0-未删除，1-已删除
-     */
-    int isDeleted;
-
-    /**
-     * 是否激活：0-未激活，1-已激活
-     */
-    int isActivation;
+    private Date updateTime;
 }

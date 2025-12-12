@@ -10,7 +10,7 @@
         <!-- 组织或公司唯一标识符 -->
         <groupId>com.aimer.boot</groupId>
         <!-- 父模块唯一标识符 -->
-        <artifactId>aimer-springboot</artifactId>
+        <artifactId>aimer-sso</artifactId>
         <!-- 父模块版本 -->
         <version>1.0</version>
     </parent>
@@ -47,11 +47,6 @@
             <groupId>com.alibaba</groupId>
             <artifactId>druid-spring-boot-3-starter</artifactId>
             <version>1.2.23</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.aimer.boot</groupId>
-            <artifactId>aimer-business</artifactId>
         </dependency>
 
         <dependency>

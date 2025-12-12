@@ -5,7 +5,8 @@
  */
 package com.aimer.boot.entrypoint;
 
-import com.aimer.boot.utils.CommonResult;
+import com.aimer.boot.dal.Result;
+import com.aimer.boot.utils.ResultUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -31,7 +32,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setContentType("application/json;charset=UTF-8");
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
-        CommonResult result = CommonResult.custom(401, "请先登录", null);
+        Result result = ResultUtil.custom(401, "请先登录", null);
 
         ObjectMapper mapper = new ObjectMapper();
         response.getWriter().write(mapper.writeValueAsString(result));
