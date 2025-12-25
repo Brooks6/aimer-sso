@@ -1,7 +1,3 @@
--- ============================================
--- OAuth 2.0 SSO 数据库表结构（最简化版）
--- ============================================
-
 -- 创建数据库
 CREATE DATABASE IF NOT EXISTS aimer_sso
 CHARACTER SET utf8mb4
@@ -26,16 +22,14 @@ CREATE TABLE aimer_user (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='aimer 用户表';
 
 -- ============================================
--- 2. OAuth 2.0 客户端表
+-- 2. 请求客户端注册表
 -- ============================================
-DROP TABLE IF EXISTS aimer_oauth2_registered_client;
-CREATE TABLE aimer_oauth2_registered_client (
+DROP TABLE IF EXISTS aimer_registered_client;
+CREATE TABLE aimer_registered_client (
                                           id VARCHAR(100) NOT NULL COMMENT '主键ID',
                                           client_id VARCHAR(100) NOT NULL COMMENT '客户端ID',
                                           client_secret VARCHAR(200) DEFAULT NULL COMMENT '客户端密钥',
                                           client_name VARCHAR(200) NOT NULL COMMENT '客户端名称',
-                                          client_authentication_methods VARCHAR(1000) NOT NULL COMMENT '客户端认证方法',
-                                          authorization_grant_types VARCHAR(1000) NOT NULL COMMENT '授权类型',
                                           redirect_uris VARCHAR(1000) DEFAULT NULL COMMENT '回调地址',
                                           scopes VARCHAR(1000) NOT NULL COMMENT '作用域',
                                           PRIMARY KEY (id),
@@ -43,16 +37,13 @@ CREATE TABLE aimer_oauth2_registered_client (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='aimer OAuth 2.0 客户端表';
 
 -- ============================================
--- 3. OAuth 2.0 授权表
+-- 3. 认证核心表
 -- ============================================
-DROP TABLE IF EXISTS aimer_oauth2_authorization;
-CREATE TABLE aimer_oauth2_authorization (
+DROP TABLE IF EXISTS aimer_authorization;
+CREATE TABLE aimer_authorization (
                                       id VARCHAR(100) NOT NULL COMMENT '主键ID',
                                       registered_client_id VARCHAR(100) NOT NULL COMMENT '客户端ID',
                                       principal_account VARCHAR(200) NOT NULL COMMENT '用户账号',
-                                      authorization_grant_type VARCHAR(100) NOT NULL COMMENT '授权类型',
-                                      authorization_code_value TEXT COMMENT '授权码值',
-                                      authorization_code_expires_at DATETIME COMMENT '授权码过期时间',
                                       access_token_value TEXT COMMENT '访问令牌值',
                                       access_token_expires_at DATETIME COMMENT '访问令牌过期时间',
                                       refresh_token_value TEXT COMMENT '刷新令牌值',
@@ -62,20 +53,8 @@ CREATE TABLE aimer_oauth2_authorization (
                                       KEY idx_principal_phone (principal_account)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='aimer OAuth 2.0 授权表';
 
--- ============================================
--- 4. OAuth 2.0 授权确认表（可选）
--- 注意：如果不需要"记住授权"功能，可以删除此表
--- ============================================
-DROP TABLE IF EXISTS aimer_oauth2_authorization_consent;
-CREATE TABLE aimer_oauth2_authorization_consent (
-                                              registered_client_id VARCHAR(100) NOT NULL COMMENT '客户端ID',
-                                              principal_account VARCHAR(200) NOT NULL COMMENT '用户账号',
-                                              authorities VARCHAR(1000) NOT NULL COMMENT '权限列表',
-                                              PRIMARY KEY (registered_client_id, principal_account)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='aimer_OAuth 2.0 授权确认表（可选）';
-
 -- ----------------------------
--- 5. API记录日志
+-- 4. API记录日志
 -- ----------------------------
 DROP TABLE IF EXISTS `aimer_api_log`;
 CREATE TABLE `aimer_api_log` (

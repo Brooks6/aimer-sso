@@ -43,6 +43,7 @@
         <springboot.version>3.5.7</springboot.version>
         <springboot.starter.validation.version>3.5.7</springboot.starter.validation.version>
         <springboot.starter.aop.version>3.3.1</springboot.starter.aop.version>
+        <springboot.starter.data.redis>3.5.7</springboot.starter.data.redis>
         <druid.springboot3.starter>1.2.3</druid.springboot3.starter>
 
         <mybatis.plus.spring.boot3.starter.version>3.5.7</mybatis.plus.spring.boot3.starter.version>
@@ -160,6 +161,13 @@
                 <groupId>com.alibaba</groupId>
                 <artifactId>druid-spring-boot-3-starter</artifactId>
                 <version>${druid.springboot3.starter}</version>
+            </dependency>
+
+            <!-- redis依赖 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-data-redis</artifactId>
+                <version>${springboot.starter.data.redis}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

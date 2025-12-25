@@ -19,15 +19,10 @@ import java.util.Date;
 @Component
 @Slf4j
 public class JwtTokenUtils {
+
     // JWT密钥
     @Value("${jwt.secret}")
     private String jwtSecret;
-
-    // token过期时间（毫秒）12小时
-    private long jwtExpirationMs = 12 * 60 * 60 * 1000;
-
-    // refresh token过期时间（毫秒）12小时
-    private long refreshTokenExpirationMs = 12 * 60 * 60 * 1000;
 
     private SecretKey getSigningKey() {
         // 确保密钥长度足够（至少32字节用于HS512）
@@ -39,33 +34,32 @@ public class JwtTokenUtils {
      * 生成访问token
      */
     public String generateAccessToken(AimerUser user) {
-        return generateToken(user, jwtExpirationMs, "access");
+        return generateToken(user, "access");
     }
 
     /**
      * 生成刷新token
      */
     public String generateRefreshToken(AimerUser user) {
-        return generateToken(user, refreshTokenExpirationMs, "refresh");
+        return generateToken(user, "refresh");
     }
 
     /**
      * 生成token的核心方法
      */
-    private String generateToken(AimerUser user, long expiration, String tokenType) {
+    private String generateToken(AimerUser user, String tokenType) {
         try {
             Date now = new Date();
-            Date expiryDate = new Date(now.getTime() + expiration);
 
             return Jwts.builder()
                     .subject(user.getId().toString())
-                    .claim("userId", user.getId())
-                    .claim("username", user.getUsername())
+                    .claim("id", user.getId())
+                    .claim("account", user.getAccount())
                     .claim("email", user.getEmail())
-                    .claim("phone", user.getMobile())
+                    .claim("phone", user.getPhone())
                     .claim("tokenType", tokenType)
                     .issuedAt(now)
-                    .expiration(expiryDate)
+                    // 永不过期，由数据库和配置文件直接管控
                     .signWith(getSigningKey())
                     .compact();
         } catch (Exception e) {
@@ -81,7 +75,7 @@ public class JwtTokenUtils {
         try {
             Claims claims = getClaimsFromToken(token);
             if (claims != null) {
-                Object userIdObj = claims.get("userId");
+                Object userIdObj = claims.get("id");
                 if (userIdObj instanceof Integer) {
                     return ((Integer) userIdObj).longValue();
                 } else if (userIdObj instanceof Long) {

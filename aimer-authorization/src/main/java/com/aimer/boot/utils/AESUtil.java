@@ -16,6 +16,7 @@ import java.security.SecureRandom;
 import java.util.Base64;
 
 public class AESUtil {
+
     private static final String AES = "AES";
     // 默认的加密算法
     private static final String AES_ALGORITHM = "AES/CBC/PKCS5Padding";

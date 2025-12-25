@@ -63,7 +63,7 @@ public class LogRecordAspect {
         // 构建日志对象
         AimerLog aimerLog = new AimerLog();
         aimerLog.setUserId(currentUser != null ? currentUser.getId().intValue() : null);
-        aimerLog.setUsername(currentUser != null ? currentUser.getUsername() : "匿名用户");
+        aimerLog.setUsername(currentUser != null ? currentUser.getAccount() : "匿名用户");
         aimerLog.setModule(logRecord.module().isEmpty() ? className : logRecord.module());
         aimerLog.setOperationType(logRecord.type().getDescription());
         aimerLog.setDes(logRecord.des().isEmpty() ? methodName : logRecord.des());
@@ -138,7 +138,7 @@ public class LogRecordAspect {
                 if (userId != null && username != null) {
                     AimerUser user = new AimerUser();
                     user.setId(userId);
-                    user.setUsername(username);
+                    user.setAccount(username);
                     return user;
                 }
             }

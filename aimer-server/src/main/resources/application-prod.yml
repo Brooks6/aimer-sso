@@ -67,3 +67,6 @@ logging:
 # 静态配置变量
 jwt:
   secret: mySecretKey2025ForAimerUserSystemVeryLongAndSecure
+  # 12h -> 12 * 60 * 60 * 1000
+  access-token-expiration-ms: 43200000
+  refresh-token-expiration-ms: 43200000
